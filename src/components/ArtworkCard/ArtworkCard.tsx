@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ui/ResponsiveImage'
 import clsx from 'clsx'
 import type { Artwork } from '../../types'
 import ArtworkModal from '../ArtworkModal'
@@ -18,10 +19,14 @@ export default function ArtworkCard({ artwork, variant }: Props) {
           aria-label={`Ver obra: ${title}`}
         >
           <span className={styles.imageContainer}>
-            <img
+            <ResponsiveImage
+              sizes={
+                featured
+                  ? '(max-width: 768px) calc(100vw - 10.5rem), calc(33.33vw - 6.5rem)'
+                  : '(max-width: 768px) calc(50vw - 2rem), calc(25vw - 3rem)'
+              }
               src={imageUrl}
               alt={alt}
-              loading="lazy"
               className={styles.image}
             />
           </span>

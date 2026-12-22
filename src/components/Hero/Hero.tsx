@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ui/ResponsiveImage'
 import styles from './Hero.module.css'
 
 function Hero() {
@@ -19,7 +20,10 @@ function Hero() {
       {/* Imagen destacada */}
       <div className={styles.artwork}>
         <div className={styles.frame}>
-          <img
+          <ResponsiveImage
+            loading="eager"
+            fetchPriority="high"
+            sizes="(max-width: 768px) 320px, calc(62vw - 6rem)"
             src="/images/paisaje_zorro.png"
             alt="Familia de zorros"
             className={styles.image}

@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ui/ResponsiveImage'
 import styles from './About.module.css'
 
 function About() {
@@ -5,7 +6,8 @@ function About() {
     <section id="biografia" className={styles.about}>
       {/* Foto */}
       <div className={styles.photo}>
-        <img
+        <ResponsiveImage
+          sizes="(max-width: 768px) 95vw, calc(62vw - 6rem)"
           src="/images/foto-cristina.jpg"
           alt="Cristina Rivera Pastrano"
           className={styles.image}

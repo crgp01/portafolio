@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ui/ResponsiveImage'
 import { useEffect, useState, type ReactElement } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { Artwork } from '../../types'
@@ -23,7 +24,10 @@ function ArtworkViewer({ artwork }: { artwork: Artwork }) {
   return (
     <div className={styles.viewer}>
       <div className={styles.stage}>
-        <img
+        <ResponsiveImage
+          loading="eager"
+          fetchPriority="high"
+          sizes="(max-width: 768px) 98vw, min(75vw, 1100px)"
           className={styles.image}
           src={images[index] ?? artwork.imageUrl}
           alt={alt}
@@ -61,7 +65,7 @@ function ArtworkViewer({ artwork }: { artwork: Artwork }) {
                 aria-pressed={i === index}
                 onClick={() => setIndex(i)}
               >
-                <img src={src} alt="" loading="lazy" />
+                <ResponsiveImage src={src} alt="" sizes="(max-width: 768px) 56px, 80px" />
               </button>
             ))}
           </div>
@@ -80,14 +84,16 @@ export default function ArtworkModal({
 }) {
   const { title, technique, dimensions, year, process } = artwork
   return (
-    <Dialog
-      trigger={trigger}
-      title={title}
-      description={[technique, dimensions, year].filter(Boolean).join(' · ')}
-    >
+    <Dialog trigger={trigger} title={title}>
       <div className={styles.layout}>
         <ArtworkViewer artwork={artwork} />
         <div className={styles.details}>
+          <Dialog.Title className={styles.title}>{title}</Dialog.Title>
+          <Dialog.Description className={styles.metadata}>
+            <span>{technique}</span>
+            {dimensions && <span>{dimensions}</span>}
+            <span>{year}</span>
+          </Dialog.Description>
           <h3>Proceso</h3>
           <p>{process}</p>
         </div>

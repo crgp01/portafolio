@@ -1,3 +1,4 @@
+import ResponsiveImage from '../ui/ResponsiveImage'
 import { useState } from 'react'
 import type { ContactFormData } from '../../types'
 import { sendContact } from './sendContact'
@@ -113,10 +114,10 @@ function Contact() {
         )}
       </div>
 
-      <img
+      <ResponsiveImage
+        sizes="(max-width: 768px) 1px, calc(62vw - 7rem)"
         className={styles.image}
         src="/images/manzana.png"
-        loading="lazy"
         alt=""
       />
     </section>

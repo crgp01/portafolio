@@ -8,7 +8,6 @@ type DialogProps = {
   open?: boolean
   onOpenChange?: (open: boolean) => void
   title: string
-  description: string
   children: ReactNode
 }
 
@@ -17,7 +16,6 @@ function Dialog({
   open,
   onOpenChange,
   title,
-  description,
   children,
 }: DialogProps) {
   return (
@@ -28,18 +26,11 @@ function Dialog({
 
         <DialogPrimitive.Content className={styles.content}>
           <header className={styles.header}>
-            <DialogPrimitive.Title className={styles.title}>
-              {title}
-            </DialogPrimitive.Title>
-
-            <DialogPrimitive.Close className={styles.close} aria-label="Cerrar">
-              <X size={24} />
+            <span aria-hidden="true" className={styles.title}>{title}</span>
+            <DialogPrimitive.Close className={styles.close}>
+              Cerrar <X size={18} aria-hidden="true" />
             </DialogPrimitive.Close>
           </header>
-
-          <DialogPrimitive.Description className={styles.description}>
-            {description}
-          </DialogPrimitive.Description>
 
           {children}
         </DialogPrimitive.Content>
@@ -47,5 +38,8 @@ function Dialog({
     </DialogPrimitive.Root>
   )
 }
+
+Dialog.Title = DialogPrimitive.Title
+Dialog.Description = DialogPrimitive.Description
 
 export default Dialog
