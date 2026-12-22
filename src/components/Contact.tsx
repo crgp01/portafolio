@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { ContactFormData } from '../types'
 import useIsMobile from '../hooks/useIsMobile'
+import Button from './ui/Button'
 
 function Contact() {
   const isMobile = useIsMobile()
@@ -115,24 +116,9 @@ function Contact() {
               onChange={handleChange}
               required
             />
-            <button
-              type="submit"
-              style={{
-                alignSelf: 'flex-start',
-                padding: '0.85rem 2.5rem',
-                backgroundColor: 'var(--peach)',
-                borderRadius: '50px',
-                fontFamily: 'var(--font-serif)',
-                fontSize: '1.1rem',
-                fontWeight: 500,
-                color: 'var(--brown-dark)',
-                transition: 'background-color 0.2s',
-              }}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = 'var(--peach-dark)')}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = 'var(--peach)')}
-            >
-              Enviar
-            </button>
+            <Button type="submit">
+              Enviar mensaje
+            </Button>
           </form>
         )}
       </div>
