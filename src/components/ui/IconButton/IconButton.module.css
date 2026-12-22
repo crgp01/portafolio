@@ -1,0 +1,12 @@
+.button {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--brown-dark);
+  border-radius: 50%;
+}
+.button:hover {
+  background: var(--cream-dark);
+}

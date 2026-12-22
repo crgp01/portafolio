@@ -1,0 +1,23 @@
+.section {
+  min-height: 100vh;
+  padding: 4rem;
+}
+.count {
+  font-size: 0.95rem;
+  color: var(--brown-muted);
+  margin: var(--space-xs) 0 var(--space-2xl);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-lg);
+}
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 1.5rem;
+  }
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+}

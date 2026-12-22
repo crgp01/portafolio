@@ -1,0 +1,84 @@
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 0.35fr 0.65fr;
+  align-items: center;
+  padding: 0 4rem;
+  gap: 2rem;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  text-align: left;
+}
+
+.title {
+  font-family: var(--font-script);
+  font-size: clamp(3rem, 6vw, 5rem);
+  color: var(--brown-dark);
+  line-height: 1.1;
+}
+
+.profession {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 300;
+  color: var(--brown-medium);
+  letter-spacing: 0.05em;
+}
+
+.email {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  color: var(--brown-light);
+}
+
+.artwork {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  order: 0;
+}
+
+.frame {
+  width: 100%;
+  max-width: 95%;
+  aspect-ratio: 4/3;
+  box-shadow: 8px 12px 40px rgba(44, 24, 16, 0.12);
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding: 3rem 1.5rem;
+  }
+
+  .text {
+    text-align: center;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+
+  .profession {
+    font-size: 1.3rem;
+  }
+
+  .artwork {
+    order: -1;
+  }
+
+  .frame {
+    max-width: 320px;
+  }
+}

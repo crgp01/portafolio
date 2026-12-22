@@ -60,7 +60,7 @@
   color: var(--brown-dark);
   background-color: transparent;
   border: none;
-  border-radius: var(--radius-full);
+  border-radius: 50%;
 
   cursor: pointer;
 }
@@ -71,5 +71,5 @@
 
 .close:focus-visible {
   outline: 2px solid var(--brown-medium);
-  outline-offset: 2
+  outline-offset: 2px;
 }

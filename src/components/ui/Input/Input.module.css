@@ -1,0 +1,13 @@
+.field {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: inherit;
+  color: inherit;
+}
+.message {
+  min-height: 130px;
+  resize: vertical;
+}

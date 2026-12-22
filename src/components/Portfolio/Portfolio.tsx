@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { artworks } from '../../data/artworks'
-import type { Artwork } from '../../types'
-import ArtworkModal from '../ArtworkModal'
+import ArtworkCard from '../ArtworkCard'
+import SectionHeading from '../ui/SectionHeading'
+import IconButton from '../ui/IconButton'
 import useIsMobile from '../../hooks/useIsMobile'
 import styles from './Portfolio.module.css'
 import Button from '../ui/Button'
@@ -13,99 +14,45 @@ const VISIBLE_MOBILE = 1
 
 function Portfolio() {
   const isMobile = useIsMobile()
-  const VISIBLE = isMobile ? VISIBLE_MOBILE : VISIBLE_DESKTOP
-
-  const [startIndex, setStartIndex] = useState(0)
-  const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null)
+  const visibleCount = isMobile ? VISIBLE_MOBILE : VISIBLE_DESKTOP
+  const [position, setPosition] = useState(0)
   const navigate = useNavigate()
-
-  const prev = () => setStartIndex(i =>
-    i === 0 ? artworks.length - VISIBLE : i - 1
-  )
-  const next = () => setStartIndex(i =>
-    i >= artworks.length - VISIBLE ? 0 : i + 1
-  )
-
-  const visibleArtworks = artworks.slice(startIndex, startIndex + VISIBLE)
+  const last = Math.max(0, artworks.length - visibleCount)
+  const startIndex = Math.min(position, last)
+  const prev = () => setPosition(startIndex === 0 ? last : startIndex - 1)
+  const next = () => setPosition(startIndex === last ? 0 : startIndex + 1)
+  const visibleArtworks = artworks.slice(startIndex, startIndex + visibleCount)
 
   return (
-    <section id="portafolio"  className={styles.section}>
-
-      {/* Título */}
-      <h2 className={styles.title}>
-        Portafolio
-      </h2>
-
-      {/* Carrusel */}
+    <section id="portafolio" className={styles.section}>
+      <SectionHeading>Portafolio</SectionHeading>
       <div className={styles.carousel}>
-
-        {/* Flecha izquierda */}
-        <ArrowLeft aria-hidden="true" onClick={prev}/>
-
-        {/* Cards */}
+        <IconButton aria-label="Obra anterior" onClick={prev}>
+          <ArrowLeft />
+        </IconButton>
         <div className={styles.grid}>
-          {visibleArtworks.map(artwork => (
-            <div
+          {visibleArtworks.map((artwork) => (
+            <ArtworkCard
               key={artwork.id}
-              onClick={() => setSelectedArtwork(artwork)}
-              className={styles.card}
-              onMouseEnter={e => {
-                if (!isMobile) {
-                  (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-4px)'
-                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 30px rgba(44,24,16,0.1)'
-                }
-              }}
-              onMouseLeave={e => {
-                if (!isMobile) {
-                  (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0)'
-                  ;(e.currentTarget as HTMLDivElement).style.boxShadow = 'none'
-                }
-              }}
-            >
-              {/* Image */}
-              <div className={styles.imageContainer}>
-                <img
-                  src={artwork.imageUrl}
-                  alt={artwork.alt}
-                  className={styles.image}
-                />
-              </div>
-
-              {/* Info */}
-              <div style={{ padding: '1.25rem', textAlign: 'center' }}>
-                <h3 className={styles.info}>
-                  {artwork.title}
-                </h3>
-                <p className={styles.description}>
-                  {artwork.technique}<br />
-                  {artwork.dimensions && <>{artwork.dimensions}<br /></>}
-                  {artwork.year}
-                </p>
-              </div>
-            </div>
+              artwork={artwork}
+              variant="featured"
+            />
           ))}
         </div>
-
-        {/* Flecha derecha */}
-        <ArrowRight aria-hidden="true"  onClick={next}/>
-
+        <IconButton aria-label="Obra siguiente" onClick={next}>
+          <ArrowRight />
+        </IconButton>
       </div>
-
-      {/* Indicador de posición */}
-      <div className={styles.positionContainer}>
-        {artworks.map((_, i) => (
+      <div className={styles.positionContainer} aria-hidden="true">
+        {artworks.map(({ id }, i) => (
           <div
-            key={i}
-            style={{
-              opacity: i >= startIndex && i < startIndex + VISIBLE ? 1 : 0.2,
-            }}
+            key={id}
+            data-visible={i >= startIndex && i < startIndex + visibleCount}
             className={styles.artwork}
           />
         ))}
       </div>
-
-      {/* Botón ver más */}
-      <div style={{ display: 'flex', justifyContent: 'center', marginTop: '2.5rem' }}>
+      <div className={styles.more}>
         <Button
           variant="secondary"
           size="lg"
@@ -115,17 +62,7 @@ function Portfolio() {
           <ArrowRight size={18} aria-hidden="true" />
         </Button>
       </div>
-
-      {/* Modal */}
-      {selectedArtwork && (
-        <ArtworkModal
-          artwork={selectedArtwork}
-          onClose={() => setSelectedArtwork(null)}
-        />
-      )}
-
     </section>
   )
 }
-
 export default Portfolio
