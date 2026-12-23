@@ -12,7 +12,7 @@ export const artworks: Artwork[] = [
       '/images/maqui-y-mariposa.jpg',
       '/images/maqui-y-mariposa2.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Gato negro pintado al óleo con una mariposa monarca en la oreja.',
     alt: 'Gato negro con una mariposa monarca',
   },
   {
@@ -24,7 +24,7 @@ export const artworks: Artwork[] = [
     images: [
       '/images/esfera-hiperealista.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Esfera de cristal ilustrada digitalmente en procreate.',
     alt: 'Esfera de cristal ilustrada digitalmente',
   },
   {
@@ -36,7 +36,7 @@ export const artworks: Artwork[] = [
     images: [
       '/images/paisaje_zorro.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Paisaje digital con montañas y zorros.',
     alt: 'Paisaje digital con montañas y zorros',
   },
   {
@@ -48,7 +48,7 @@ export const artworks: Artwork[] = [
     images: [
       '/images/chincol.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Ave nativa chilena en estilo comic.',
     alt: 'Chincol furioso',
   },
   {
@@ -60,7 +60,7 @@ export const artworks: Artwork[] = [
     images: [
       '/images/manzana.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Manzana hiperealista hecha digitalmente en procreate.',
     alt: 'Manzana hiperealista',
   },
   {
@@ -76,7 +76,7 @@ export const artworks: Artwork[] = [
       '/images/avellana-chinita4.jpg',
       '/images/avellana-chinita5.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Gatita avellana pintada al óleo con una chinita en la oreja.',
     alt: 'Avellana y Chinita',
   },
   {
@@ -88,7 +88,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/lampara.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Lampara vintage ilustrada en procreate con lápices digitales.',
     alt: 'Lampara Vintage',
   }, 
   {
@@ -100,7 +100,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/cordelia.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Perrita Cordelia pintada con lápices digitales.',
     alt: 'Cordelia Rufina Mariana',
   }
   ,{
@@ -112,7 +112,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/karin.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Gatito romano karin pintado al oleo',
     alt: 'Retrato karin',
   },
   {
@@ -127,7 +127,7 @@ export const artworks: Artwork[] = [
         '/images/monstera3.jpg',
         '/images/monstera4.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Planta monstera en un macetero con fondo rosado.',
     alt: 'Monstera deliciosa',
   }, 
   {
@@ -139,7 +139,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/Tren_Vintage.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Tren vintage pintado con lápices digitales',
     alt: 'Tren Vintage',
   }, 
   {
@@ -151,7 +151,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/space-princess.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Princesa del espacio, pintada al óleo con rosas en el cabello.',
     alt: 'Space Princess',
   }, 
   {
@@ -163,7 +163,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/playa_acuarela.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Paisaje de playa pintado con acuarelas digitales.',
     alt: 'Acuarela Playa',
   }, 
   {
@@ -175,7 +175,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/Hada_Lila.png',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Hada lila pintada digitalmente en procreate',
     alt: 'Hada Lila',
   }, 
   {
@@ -187,7 +187,7 @@ export const artworks: Artwork[] = [
     images: [
         '/images/blue-world.jpg',
     ],
-    process: 'Descripción del proceso de esta obra...',
+    process: 'Oleo de paisaje con montañas y cielo',
     alt: 'Hada Lila',
   }
   // 📌 Agrega tus 7 obras restantes aquí
